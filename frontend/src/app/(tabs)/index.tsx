@@ -1,60 +1,40 @@
-import React, { useEffect, useState } from 'react';
-import { Pressable, Text, ScrollView, View, StyleSheet } from 'react-native';
+import { useEffect, useState } from 'react';
 
-import SalesActivityList from '../../components/SalesActivityColumn';
-import InventorySummaryList from '../../components/InventorySummaryRow';
-import { convertTextStyleToRNTextStyle } from 'expo-router/build/utils/font';
+import {
+    Text,
+    ScrollView,
+    View,
+    StyleSheet,
+} from 'react-native';
 
 export default function IndexScreen() {
-    const [isToggled, setIsToggled] = React.useState(false);
+    const [dashboard, setDashboard] = useState(null);
 
-    const handleToggle = () => {
-        setIsToggled(previousState => !previousState);
-    };
+    useEffect(() => {
+        async function loadDashboard() {
+            try {
+                // FIXME: Call function to retrieve dashboard data
+                const data = null;
+                setDashboard(data);
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        loadDashboard();
+    }, []);
+
+    if (!dashboard) {
+        return (
+            <View style={styles.loadingContainer}>
+                <Text style={styles.text}>Loading...</Text>
+            </View>
+        );
+    }
 
     return (
         <ScrollView style={styles.container}>
-            <SalesActivityList sales={[]}/>
-            <Pressable
-                onPress={handleToggle}
-                style={({pressed}) => [
-                    styles.button,
-                    {
-                        backgroundColor: isToggled ? '#cc0000' : '#E5E5E5',
-                        opacity: pressed ? 0.7 : 1,
-                    }
-                ]}
-            >
-                <View
-                    style={styles.row}
-                >
-                    <View style={styles.circle}/>
-                    <View
-                        style={styles.verticalText}
-                    >
-                        <Text style={styles.buttonText}>420</Text>
-                        <Text style={styles.buttonTextBottom}>To Be Packed</Text>
-                    </View>
-                </View>
-            </Pressable>
-
-            <InventorySummaryList summary={[]}/>
-            <Pressable
-                onPress={handleToggle}
-                style={({pressed}) => [
-                    styles.button,
-                    {
-                        backgroundColor: isToggled ? 'blue' : '#E5E5E5',
-                        opacity: pressed ? 0.7 : 1,
-                    }
-                ]}
-            >
-                <View
-                    style={styles.row}
-                >
-
-                </View>
-            </Pressable>
+            <Text style={styles.text}>Place Holder</Text>
         </ScrollView>
     );
 }
@@ -65,41 +45,14 @@ const styles = StyleSheet.create({
         padding: 5
     },
 
-    button: {
-        paddingVertical: 10,
-        paddingHorizontal: 24,
-        borderRadius: 8,
-        boxShadow: '0px 3px 6px rgba(0,0,0,0.25)',
-        elevation: 4,
-        marginHorizontal: 8,
-        marginVertical: 0,
+    loadingContainer: {
+        flex: 1,
+        justifyContent: 'center',
+        alignItems: 'center'
     },
 
-    row: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        marginVertical: 10,
+    text: {
+        fontSize: 18,
+        color: '#000000'
     },
-
-    buttonText: {
-        color: '#000000',
-        fontSize: 25,
-        fontWeight: 'bold',
-    },
-
-    verticalText: {
-        marginLeft: 25,
-    },
-
-    buttonTextBottom: {
-        marginTop: 25,
-    },
-
-    circle: {
-        width: 50,
-        height: 50,
-        borderRadius: 100,
-        backgroundColor: '#0000ff',
-    },
-
 });

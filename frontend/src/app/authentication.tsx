@@ -363,7 +363,7 @@ const styles = StyleSheet.create({
         fontSize: 14,
         fontWeight: "800",
         letterSpacing: 2,
-        color: "#3157A4",
+        color: "#FF0000",
         marginBottom: 18,
     },
 
@@ -396,7 +396,7 @@ const styles = StyleSheet.create({
     },
 
     activeMode: {
-        backgroundColor: "#3157A4",
+        backgroundColor: "#FF0000",
     },
 
     modeText: {
@@ -451,7 +451,7 @@ const styles = StyleSheet.create({
     },
 
     togglePassword: {
-        color: "#3157A4",
+        color: "#FF0000",
         fontSize: 13,
         fontWeight: "600",
         paddingLeft: 10,
@@ -469,7 +469,7 @@ const styles = StyleSheet.create({
 
     submitButton: {
         height: 52,
-        backgroundColor: "#3157A4",
+        backgroundColor: "#FF0000",
         borderRadius: 9,
         alignItems: "center",
         justifyContent: "center",

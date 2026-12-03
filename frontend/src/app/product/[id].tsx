@@ -4,7 +4,8 @@ import {
     Text,
     View,
 } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { Stack, useLocalSearchParams } from 'expo-router';
 
 import { getProduct } from '../../../api/productService';
 import type { ProductDetails } from '../../../api/types';
@@ -39,22 +40,36 @@ export default function ProductDetailsScreen() {
         }
     }, [id]);
 
-    if (loading) {
-        return (
-            <View>
-                <ActivityIndicator />
-                <Text>Loading product...</Text>
-            </View>
-        );
-    }
+    return (
+        <>
+            <Stack.Screen
+                options={{
+                    title: 'Component Details',
+                    headerTransparent: false,
+                    headerBlurEffect: undefined,
+                    headerStyle: {
+                        backgroundColor: '#FFFFFFF'
+                    },
+                    headerTintColor: '#000000'
+                }}
+            />
 
-    if (error || !product) {
-        return (
-            <View>
-                <Text>{error ?? "Product not found."}</Text>
-            </View>
-        )
-    }
-
-    return <ProductDetailsView product={product}/>
+            <SafeAreaProvider style={{ flex: 1, }}>
+                {loading ? (
+                    <View>
+                        <ActivityIndicator />
+                        <Text>Loading product...</Text>
+                    </View>
+                ) : error || !product ? (
+                    <View>
+                        <Text>{error ?? "Product not found."}</Text>
+                    </View>
+                ) : (
+                    <View style={{ flex: 1, }}>
+                        <ProductDetailsView product={product}/>
+                    </View>
+                )}
+            </SafeAreaProvider>
+        </>
+    );
 }
